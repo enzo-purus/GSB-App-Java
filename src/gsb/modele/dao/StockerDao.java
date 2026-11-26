@@ -84,4 +84,17 @@ public class StockerDao {
 		ConnexionMySql.fermerConnexionBd();
 		return liste;
 	}
+	
+	/**
+	 * Retire une quantité du stock (uniquement si le stock est suffisant).
+	 *
+	 * @return true si le stock a bien été diminué
+	 */
+	public static boolean retirerQuantite(String matricule, String depotLegal, int quantite) {
+		int nb = ConnexionMySql.execReqMaj("update STOCK set STOCK = STOCK - " + quantite
+				+ " where MATRICULE = '" + matricule + "' and MED_DEPOTLEGAL = '" + depotLegal
+				+ "' and STOCK >= " + quantite);
+		ConnexionMySql.fermerConnexionBd();
+		return nb == 1;
+	}
 }

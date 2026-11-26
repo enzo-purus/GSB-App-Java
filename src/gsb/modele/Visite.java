@@ -1,124 +1,39 @@
 package gsb.modele;
 
-import javax.xml.crypto.Data;
-
+/**
+ * Visite d'un visiteur médical chez un médecin (table VISITE).
+ */
 public class Visite {
-	protected String Reference;
-	protected Data Date;
-	protected String Commentaire;
-	protected Medecin unMedecin;
-	protected Visiteur unVisiteur;
-	private int Attribut_6;
+	private String reference;
+	private String dateVisite; // format aaaa-mm-jj (comme en base)
+	private String commentaire;
+	private String matricule;
+	private String codeMed;
+	private String medOffert1;
+	private int quantiteMed1;
+	private String medOffert2;
+	private int quantiteMed2;
 
-	public Visite(String Reference, Data Date, String Commentaire, Medecin unMedecin, Visiteur unVisiteur, int Attribut_6) {
-		this.Reference = Reference;
-		this.Date = Date;
-		this.Commentaire = Commentaire;
-		this.unMedecin = unMedecin;
-		this.unVisiteur = unVisiteur;
-		this.Attribut_6 = Attribut_6;
-	}
-	
-	public Visite(String string, String string2, String string3, String string4, Localite uneLocalite, String string5,
-			String string6, String string7) {
-		// TODO Stub du constructeur généré automatiquement
-	}
-
-	public Visite(String string) {
-		// TODO Stub du constructeur généré automatiquement
+	public Visite(String reference, String dateVisite, String commentaire, String matricule, String codeMed,
+			String medOffert1, int quantiteMed1, String medOffert2, int quantiteMed2) {
+		this.reference = reference;
+		this.dateVisite = dateVisite;
+		this.commentaire = commentaire;
+		this.matricule = matricule;
+		this.codeMed = codeMed;
+		this.medOffert1 = medOffert1;
+		this.quantiteMed1 = quantiteMed1;
+		this.medOffert2 = medOffert2;
+		this.quantiteMed2 = quantiteMed2;
 	}
 
-	//Getters & Setters 
-	public String getReference() {
-		return Reference;
-	}
-	
-	public void setReference(String reference) {
-		this.Reference = reference;
-	}
-	
-	public Data getDate() {
-		return Date;
-	}
-	
-	public void setDate(Data date) {
-		this.Date = date;
-	}
-	
-	public String getCommentaire() {
-		return Commentaire;
-	}
-	
-	public void setCommentaire(String commentaire) {
-		this.Commentaire = commentaire;
-	}
-	
-	public Medecin getUnMedecin() {
-		return unMedecin;
-	}
-	
-	public void setUnMedecin(Medecin unMedecin) {
-		this.unMedecin = unMedecin;
-	}
-	
-	public Visiteur getUnVisiteur() {
-		return unVisiteur;
-	}
-	
-	public void setUnVisiteur(Visiteur unVisiteur) {
-		this.unVisiteur = unVisiteur;
-	}
-	
-	public int getAttribut_6() {
-		return Attribut_6;
-	}
-	
-	public void setAttribut_6(int Attribut_6) {
-		this.Attribut_6 = Attribut_6;
-	}
-
-	public char[] getNom() {
-		// TODO Stub de la méthode généré automatiquement
-		return null;
-	}
-
-	public char[] getPrenom() {
-		// TODO Stub de la méthode généré automatiquement
-		return null;
-	}
-
-	public char[] getAdresse() {
-		// TODO Stub de la méthode généré automatiquement
-		return null;
-	}
-
-	public Object getLaLocalite() {
-		// TODO Stub de la méthode généré automatiquement
-		return null;
-	}
-
-	public char[] getCodePostal() {
-		// TODO Stub de la méthode généré automatiquement
-		return null;
-	}
-
-	public char[] getVille() {
-		// TODO Stub de la méthode généré automatiquement
-		return null;
-	}
-
-	public char[] getTelephone() {
-		// TODO Stub de la méthode généré automatiquement
-		return null;
-	}
-
-	public char[] getPotentiel() {
-		// TODO Stub de la méthode généré automatiquement
-		return null;
-	}
-
-	public char[] getSpecialite() {
-		// TODO Stub de la méthode généré automatiquement
-		return null;
-	}
+	public String getReference() { return reference; }
+	public String getDateVisite() { return dateVisite; }
+	public String getCommentaire() { return commentaire; }
+	public String getMatricule() { return matricule; }
+	public String getCodeMed() { return codeMed; }
+	public String getMedOffert1() { return medOffert1; }
+	public int getQuantiteMed1() { return quantiteMed1; }
+	public String getMedOffert2() { return medOffert2; }
+	public int getQuantiteMed2() { return quantiteMed2; }
 }
