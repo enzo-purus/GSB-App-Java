@@ -1,0 +1,101 @@
+package gsb.modele.dao;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.HashMap;
+
+import gsb.modele.Visiteur;
+
+public class VisiteurDao {
+
+	/** Double les apostrophes pour qu'une saisie comme "D'Arc" ne casse pas la requête. */
+	private static String esc(String s) {
+		return s == null ? "" : s.replace("\\", "\\\\").replace("'", "''");
+	}
+
+	public static Visiteur rechercher(String matricule) {
+		Visiteur unVisiteur = null;
+		ResultSet rs = ConnexionMySql.execReqSelection(
+				"select * from VISITEUR where MATRICULE ='" + esc(matricule) + "'");
+		if (rs == null) {
+			return null;
+		}
+		try {
+			if (rs.next()) {
+				unVisiteur = new Visiteur(
+						rs.getString(1),   // MATRICULE
+						rs.getString(2),   // NOM
+						rs.getString(3),   // PRENOM
+						rs.getString(4),   // LOGIN
+						rs.getString(5),   // MDP
+						rs.getString(6),   // ADRESSE
+						rs.getString(7),   // CODEPOSTAL
+						rs.getString(8),   // TELEPHONE
+						rs.getString(9),   // DATEENTREE
+						rs.getString(10),  // PRIME
+						rs.getString(11),  // CODEUNIT
+						rs.getString(12)); // NOMUNIT
+			}
+		} catch (Exception e) {
+			System.out.println("erreur rechercher() pour le matricule " + matricule);
+			e.printStackTrace();
+		}
+		ConnexionMySql.fermerConnexionBd();
+		return unVisiteur;
+	}
+
+	public static ArrayList<Visiteur> retournerCollectionDesVisiteur() {
+		ArrayList<Visiteur> collection = new ArrayList<Visiteur>();
+		ResultSet rs = ConnexionMySql.execReqSelection("select MATRICULE from VISITEUR");
+		if (rs == null) {
+			return collection;
+		}
+		try {
+			while (rs.next()) {
+				collection.add(VisiteurDao.rechercher(rs.getString(1)));
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+			System.out.println("erreur retournerCollectionDesVisiteur()");
+		}
+		return collection;
+	}
+
+	public static HashMap<String, Visiteur> retournerDictionnaireDesVisiteur() {
+		HashMap<String, Visiteur> dico = new HashMap<String, Visiteur>();
+		ResultSet rs = ConnexionMySql.execReqSelection("select MATRICULE from VISITEUR");
+		if (rs == null) {
+			return dico;
+		}
+		try {
+			while (rs.next()) {
+				String matricule = rs.getString(1);
+				dico.put(matricule, VisiteurDao.rechercher(matricule));
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+			System.out.println("erreur retournerDictionnaireDesVisiteur()");
+		}
+		return dico;
+	}
+
+	/**
+	 * Insère un nouveau visiteur. La date doit déjà être au format
+	 * aaaa-mm-jj (le service s'en charge) et la prime vide ou numérique.
+	 * Le code postal n'est pas saisi dans le formulaire : il reste NULL.
+	 *
+	 * @return 1 si l'insertion a réussi, 0 sinon
+	 */
+	public static int creer(Visiteur v) {
+		String prime = (v.getPrime() == null || v.getPrime().isEmpty()) ? "NULL" : v.getPrime();
+		int nb = ConnexionMySql.execReqMaj(
+				"insert into VISITEUR (MATRICULE, NOM, PRENOM, LOGIN, MDP, ADRESSE, TELEPHONE, DATEENTREE, PRIME, CODEUNIT, NOMUNIT) values ('"
+				+ esc(v.getMatricule()) + "', '" + esc(v.getNom()) + "', '" + esc(v.getPrenom()) + "', '"
+				+ esc(v.getLogin()) + "', '" + esc(v.getMdp()) + "', '" + esc(v.getAdresse()) + "', '"
+				+ esc(v.getTelephone()) + "', '" + esc(v.getDateEntree()) + "', " + prime + ", '"
+				+ esc(v.getCodeUnite()) + "', '" + esc(v.getNomUnite()) + "')");
+		ConnexionMySql.fermerConnexionBd();
+		return nb;
+	}
+}
