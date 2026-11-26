@@ -171,4 +171,9 @@ public class VisiteService {
 			throw new Exception("Stock insuffisant pour " + depot + " (disponible : " + Math.max(dispo, 0) + ").");
 		}
 	}
+	
+	/** Médecins à revoir (aucune visite depuis plus de 8 mois). */
+	public static ArrayList<String[]> medecinsARevoir() {
+		return VisiteDao.retournerMedecinsARevoir();
+	}
 }

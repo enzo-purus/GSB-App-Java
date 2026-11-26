@@ -8,6 +8,12 @@ import java.util.HashMap;
 import gsb.modele.Visiteur;
 
 public class VisiteurDao {
+	/**
+	 * Recherche un visiteur par son matricule.
+	 *
+	 * @param matricule le matricule (4 caractères)
+	 * @return le visiteur, ou null s'il n'existe pas
+	 */
 
 	/** Double les apostrophes pour qu'une saisie comme "D'Arc" ne casse pas la requête. */
 	private static String esc(String s) {
@@ -97,5 +103,28 @@ public class VisiteurDao {
 				+ esc(v.getCodeUnite()) + "', '" + esc(v.getNomUnite()) + "')");
 		ConnexionMySql.fermerConnexionBd();
 		return nb;
+	}
+	
+	/**
+	 * Vérifie un couple login / mot de passe (casse respectée).
+	 *
+	 * @return le visiteur correspondant, ou null si les identifiants sont faux
+	 */
+	public static Visiteur authentifier(String login, String mdp) {
+		String matricule = null;
+		ResultSet rs = ConnexionMySql.execReqSelection("select MATRICULE from VISITEUR where binary LOGIN = '"
+				+ esc(login) + "' and binary MDP = '" + esc(mdp) + "'");
+		if (rs == null) {
+			return null;
+		}
+		try {
+			if (rs.next()) {
+				matricule = rs.getString(1);
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		ConnexionMySql.fermerConnexionBd();
+		return matricule == null ? null : rechercher(matricule);
 	}
 }

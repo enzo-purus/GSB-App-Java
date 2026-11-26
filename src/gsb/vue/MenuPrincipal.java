@@ -37,7 +37,7 @@ public class MenuPrincipal extends JFrame implements ActionListener {
 		setSize(500, 400);
 
 		mbar = new JMenuBar();
-		mbar.add(creerMenu("Medecins", "Consultation Medecin", "Liste Medecins"));
+		mbar.add(creerMenu("Medecins", "Consultation Medecin", "Liste Medecins", "Medecins a revoir"));
 		mbar.add(creerMenu("Medicaments", "Consultation Medicament", "Ajout Medicaments", "Medicament par famille"));
 		mbar.add(creerMenu("Visiteur", "Liste Visiteurs", "Ajout Visiteur", "Stock Visiteur", "Ajout Echantillons"));
 		mbar.add(creerMenu("Visites", "Ajout Visite", "Mise a jour Visite", "Liste Visites", "Recapitulatif Visite"));
@@ -69,7 +69,9 @@ public class MenuPrincipal extends JFrame implements ActionListener {
 			ouvrirFenetre(new JIFMedecinCons());
 		} else if (choix.equals("Liste Medecins")) {
 			ouvrirFenetre(new JIFMedecinListeDic(this));
-
+		} else if (choix.equals("Medecins a revoir")) {
+			ouvrirFenetre(new JIFMedecinARevoir(this));
+		
 		} else if (choix.equals("Consultation Medicament")) {
 			ouvrirFenetre(new JIFMedicamentListe(this));
 		} else if (choix.equals("Ajout Medicaments")) {

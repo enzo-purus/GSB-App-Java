@@ -145,4 +145,33 @@ public class VisiteDao {
 		ConnexionMySql.fermerConnexionBd();
 		return nb;
 	}
+	
+	/**
+	 * Médecins jamais visités ou dont la dernière visite date de plus de 8 mois.
+	 *
+	 * @return une liste de tableaux {code, nom, prénom, dernière visite ("Jamais" si aucune)}
+	 */
+	public static ArrayList<String[]> retournerMedecinsARevoir() {
+		ArrayList<String[]> liste = new ArrayList<String[]>();
+		ResultSet rs = ConnexionMySql.execReqSelection(
+				"select m.CODEMED, m.NOM, m.PRENOM, max(v.DATEVISITE) "
+				+ "from MEDECIN m left join VISITE v on v.CODEMED = m.CODEMED "
+				+ "group by m.CODEMED, m.NOM, m.PRENOM "
+				+ "having max(v.DATEVISITE) is null "
+				+ "or max(v.DATEVISITE) < date_format(date_sub(curdate(), interval 8 month), '%Y-%m-%d') "
+				+ "order by max(v.DATEVISITE)");
+		if (rs == null) {
+			return liste;
+		}
+		try {
+			while (rs.next()) {
+				String derniere = rs.getString(4) == null ? "Jamais" : rs.getString(4);
+				liste.add(new String[] { rs.getString(1), rs.getString(2), rs.getString(3), derniere });
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		ConnexionMySql.fermerConnexionBd();
+		return liste;
+	}
 }

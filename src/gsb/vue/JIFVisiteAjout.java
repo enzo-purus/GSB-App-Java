@@ -30,7 +30,15 @@ public class JIFVisiteAjout extends JInternalFrame {
 	private JComboBox<String> cbMedecin;
 	private JButton jbAjouter;
 
+	/** Formulaire vide. */
 	public JIFVisiteAjout() {
+		this(null);
+	}
+
+	/**
+	 * @param codeMedecin médecin à présélectionner (null pour ne rien présélectionner)
+	 */
+	public JIFVisiteAjout(String codeMedecin) {
 		super("Ajout d'une visite", true, true, true, true);
 
 		jtReference = new JTextField(VisiteDao.prochaineReference()); // proposée, modifiable
@@ -42,6 +50,9 @@ public class JIFVisiteAjout extends JInternalFrame {
 		cbMedecin = new JComboBox<String>();
 		for (String c : VisiteDao.retournerCodesMedecins()) {
 			cbMedecin.addItem(c);
+		}
+		if (codeMedecin != null) {
+			cbMedecin.setSelectedItem(codeMedecin);
 		}
 
 		JPanel pChamps = new JPanel(new GridLayout(0, 2, 5, 10));
