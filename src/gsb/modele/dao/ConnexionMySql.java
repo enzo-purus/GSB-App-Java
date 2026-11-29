@@ -6,8 +6,12 @@ import java.sql.ResultSet;
 import java.sql.Statement;
 
 /**
- * TODO Pour changer le modeele de ce commentaire de type genere, allez :
- * Fenetre - Preferences - Java - Style de code - Modeles de code
+ * Connexion à la base MySQL/MariaDB {@code GSBApp} par JDBC et exécution des
+ * requêtes. Toutes les méthodes sont statiques : il n'est pas nécessaire
+ * d'instancier la classe.
+ * <p>
+ * Chaque requête ouvre une connexion, qu'il faut fermer avec
+ * {@link #fermerConnexionBd()} une fois le résultat lu.
  */
 public class ConnexionMySql { // DAO = Data Access Object
 	
@@ -18,9 +22,26 @@ public class ConnexionMySql { // DAO = Data Access Object
 	}
 	
 	/**
-	 * methode qui permet la connexion a la base de données
-	 * le fait que la methode soit static permet d'eviter d'instancier dans une classe un objet ConnexioMySql
-	 * pour utiliser cette methode ecrire : ConnexionMySql.connecterBd()
+	 * Ouvre la connexion à la base {@code GSBApp} avec le compte
+	 * {@code gsb_app}. En cas d'échec, un message est affiché dans la console
+	 * et la connexion reste fermée.
+	 */
+	/**
+	 * Exécute une requête de lecture.
+	 *
+	 * @param laRequete requête SQL de type SELECT
+	 * @return un curseur contenant les lignes obtenues, ou {@code null} si la
+	 *         requête échoue
+	 */
+	/**
+	 * Exécute une requête de modification.
+	 *
+	 * @param laRequete requête SQL de type INSERT, UPDATE ou DELETE
+	 * @return le nombre de lignes modifiées (0 si la requête échoue)
+	 */
+	/**
+	 * Ferme la connexion à la base. Une erreur de fermeture est seulement
+	 * signalée dans la console.
 	 */
 	public static void connecterBd(){
 		// connexion a la base de donnees a partir de jdbc

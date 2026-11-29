@@ -9,9 +9,22 @@ import gsb.modele.dao.StockerDao;
 import gsb.modele.dao.VisiteDao;
 import gsb.modele.dao.VisiteurDao;
 
+/**
+ * Règles métier liées aux visites : planification, mise à jour avec
+ * échantillons offerts (le stock du visiteur est diminué), consultation et
+ * médecins à revoir.
+ */
 public class VisiteService {
 
-	/** Convertit une date jj/mm/aaaa en aaaa-mm-jj (format de la base). */
+	/**
+	 * Convertit une date saisie en jj/mm/aaaa vers le format de la base
+	 * (aaaa-mm-jj).
+	 *
+	 * @param saisie date saisie par l'utilisateur
+	 * @return la date au format aaaa-mm-jj
+	 * @throws Exception si la date est absente ou invalide (par exemple le
+	 *                   31/02/2026)
+	 */
 	public static String convertirDate(String saisie) throws Exception {
 		try {
 			SimpleDateFormat entree = new SimpleDateFormat("dd/MM/yyyy");
@@ -22,6 +35,12 @@ public class VisiteService {
 		}
 	}
 
+	/**
+	 * Recherche une visite par sa référence.
+	 *
+	 * @param reference référence de la visite
+	 * @return la visite, ou {@code null} si la référence est vide ou inconnue
+	 */
 	public static Visite rechercherVisite(String reference) {
 		if (reference == null || reference.trim().isEmpty()) {
 			return null;
@@ -32,8 +51,15 @@ public class VisiteService {
 	/**
 	 * Planifie une visite (commentaire vide, pas encore effectuée).
 	 *
-	 * @param dateSaisie au format jj/mm/aaaa
-	 * @throws Exception message clair si une règle n'est pas respectée
+	 * @param reference  référence de la nouvelle visite (5 caractères maximum,
+	 *                   unique)
+	 * @param dateSaisie date au format jj/mm/aaaa
+	 * @param matricule  matricule du visiteur (doit exister)
+	 * @param codeMed    code du médecin (doit exister)
+	 * @throws Exception avec un message clair si la référence est vide, trop
+	 *                   longue ou déjà utilisée, si la date est invalide, si le
+	 *                   visiteur ou le médecin est absent ou inconnu, ou si
+	 *                   l'écriture en base échoue
 	 */
 	public static void creerVisite(String reference, String dateSaisie, String matricule, String codeMed)
 			throws Exception {
@@ -66,14 +92,23 @@ public class VisiteService {
 	}
 
 	/**
-	 * Met à jour une visite : commentaire et échantillons offerts (2 maximum).
-	 * Les échantillons sont retirés du stock du visiteur. Si les échantillons
-	 * ont déjà été enregistrés, seul le commentaire est modifié (pour ne pas
-	 * retirer deux fois le stock).
+	 * Met à jour une visite : commentaire et échantillons offerts (2 au
+	 * maximum). Les échantillons sont retirés du stock du visiteur, avec
+	 * annulation des retraits si l'écriture échoue. Si des échantillons ont déjà
+	 * été enregistrés, seul le commentaire est modifié, pour ne pas retirer deux
+	 * fois le stock.
 	 *
-	 * @param depot1 dépôt légal du 1er médicament (vide si aucun)
-	 * @param depot2 dépôt légal du 2e médicament (vide si aucun)
-	 * @throws Exception message clair si une règle n'est pas respectée
+	 * @param reference   référence de la visite
+	 * @param commentaire commentaire (100 caractères maximum, peut être vide)
+	 * @param depot1      dépôt légal du 1er médicament (vide si aucun)
+	 * @param q1Saisie    quantité du 1er médicament (entier supérieur à 0)
+	 * @param depot2      dépôt légal du 2e médicament (vide si aucun)
+	 * @param q2Saisie    quantité du 2e médicament (entier supérieur à 0)
+	 * @throws Exception avec un message clair si la référence est vide ou
+	 *                   inconnue, si le commentaire est trop long, si une
+	 *                   quantité est invalide, si les deux médicaments sont
+	 *                   identiques, si le stock est insuffisant ou si
+	 *                   l'écriture en base échoue
 	 */
 	public static void mettreAJourVisite(String reference, String commentaire, String depot1, String q1Saisie,
 			String depot2, String q2Saisie) throws Exception {
@@ -139,7 +174,14 @@ public class VisiteService {
 		}
 	}
 
-	/** Visites d'un visiteur pour une date saisie en jj/mm/aaaa. */
+	/**
+	 * Retourne les visites d'un visiteur pour une date.
+	 *
+	 * @param matricule  matricule du visiteur
+	 * @param dateSaisie date au format jj/mm/aaaa
+	 * @return la liste des visites (vide si aucune)
+	 * @throws Exception si le visiteur est absent ou si la date est invalide
+	 */
 	public static ArrayList<Visite> visitesDuJour(String matricule, String dateSaisie) throws Exception {
 		if (matricule == null || matricule.isEmpty()) {
 			throw new Exception("Le visiteur est obligatoire.");
@@ -147,6 +189,16 @@ public class VisiteService {
 		return VisiteDao.retournerVisites(matricule, convertirDate(dateSaisie));
 	}
 
+	/**
+	 * Lit et contrôle la quantité offerte d'un médicament.
+	 *
+	 * @param depot  dépôt légal du médicament ({@code null} si aucun)
+	 * @param saisie quantité saisie
+	 * @param numero numéro du médicament (1 ou 2), utilisé dans le message
+	 *               d'erreur
+	 * @return la quantité, ou 0 si aucun médicament n'est choisi
+	 * @throws Exception si la quantité n'est pas un entier supérieur à 0
+	 */
 	private static int lireQuantite(String depot, String saisie, int numero) throws Exception {
 		if (depot == null) {
 			return 0;
@@ -162,6 +214,14 @@ public class VisiteService {
 		throw new Exception("La quantité du médicament " + numero + " doit être un entier supérieur à 0.");
 	}
 
+	/**
+	 * Vérifie que le visiteur possède assez d'échantillons.
+	 *
+	 * @param matricule matricule du visiteur
+	 * @param depot     dépôt légal du médicament ({@code null} : rien à vérifier)
+	 * @param quantite  quantité demandée
+	 * @throws Exception si le stock disponible est insuffisant
+	 */
 	private static void verifierStock(String matricule, String depot, int quantite) throws Exception {
 		if (depot == null) {
 			return;
@@ -171,8 +231,12 @@ public class VisiteService {
 			throw new Exception("Stock insuffisant pour " + depot + " (disponible : " + Math.max(dispo, 0) + ").");
 		}
 	}
-	
-	/** Médecins à revoir (aucune visite depuis plus de 8 mois). */
+
+	/**
+	 * Retourne les médecins à revoir (aucune visite depuis plus de 8 mois).
+	 *
+	 * @return une liste de tableaux {code, nom, prénom, dernière visite}
+	 */
 	public static ArrayList<String[]> medecinsARevoir() {
 		return VisiteDao.retournerMedecinsARevoir();
 	}
