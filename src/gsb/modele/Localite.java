@@ -1,75 +1,95 @@
-
 package gsb.modele;
 
 /**
- * TODO Pour changer le modèele de ce commentaire de type genere, allez :
- * Fenetre - Preferences - Java - Style de code - Modeles de code
+ * Localité (table {@code LOCALITE}) : un code postal et sa ville.
  */
 public class Localite {
+
+	/** Code postal (clé primaire, 5 chiffres). */
 	protected String codePostal;
+	/** Nom de la ville. */
 	protected String ville;
+
 	/**
-	 * @param codePostal
-	 * @param ville
+	 * Construit une localité.
+	 *
+	 * @param codePostal code postal
+	 * @param ville      nom de la ville
 	 */
 	public Localite(String codePostal, String ville) {
 		this.codePostal = codePostal;
 		this.ville = ville;
 	}
-	public Localite(String string) {
-		// TODO Stub du constructeur généré automatiquement
-	}
+
 	/**
-	 * @return Renvoie codePostal.
+	 * Constructeur vide généré automatiquement : il ne renseigne rien.
+	 *
+	 * @param string non utilisé
+	 * @deprecated stub, à ne pas utiliser
 	 */
+	@Deprecated
+	public Localite(String string) {
+	}
+
+	/** @return le code postal */
 	public String getCodePostal() {
 		return codePostal;
 	}
-	/**
-	 * @param codePostal codePostal à définir.
-	 */
+
+	/** @param codePostal le nouveau code postal */
 	public void setCodePostal(String codePostal) {
 		this.codePostal = codePostal;
 	}
-	/**
-	 * @return Renvoie ville.
-	 */
+
+	/** @return le nom de la ville */
 	public String getVille() {
 		return ville;
 	}
-	/**
-	 * @param ville ville à définir.
-	 */
+
+	/** @param ville le nouveau nom de ville */
 	public void setVille(String ville) {
 		this.ville = ville;
 	}
-	public char[] getNom() {
-		// TODO Stub de la méthode généré automatiquement
-		return null;
-	}
-	public char[] getPrenom() {
-		// TODO Stub de la méthode généré automatiquement
-		return null;
-	}
-	public char[] getAdresse() {
-		// TODO Stub de la méthode généré automatiquement
-		return null;
-	}
-	public Localite getLaLocalite() {
-		// TODO Stub de la méthode généré automatiquement
-		return null;
-	}
-	public char[] getTelephone() {
-		// TODO Stub de la méthode généré automatiquement
-		return null;
 
-}
-	public char[] getPotentiel() {
-		// TODO Stub de la méthode généré automatiquement
+	/** @return toujours {@code null} @deprecated stub */
+	@Deprecated
+	public char[] getNom() {
 		return null;
 	}
+
+	/** @return toujours {@code null} @deprecated stub */
+	@Deprecated
+	public char[] getPrenom() {
+		return null;
+	}
+
+	/** @return toujours {@code null} @deprecated stub */
+	@Deprecated
+	public char[] getAdresse() {
+		return null;
+	}
+
+	/** @return toujours {@code null} @deprecated stub */
+	@Deprecated
+	public Localite getLaLocalite() {
+		return null;
+	}
+
+	/** @return toujours {@code null} @deprecated stub */
+	@Deprecated
+	public char[] getTelephone() {
+		return null;
+	}
+
+	/** @return toujours {@code null} @deprecated stub */
+	@Deprecated
+	public char[] getPotentiel() {
+		return null;
+	}
+
+	/** @return toujours {@code null} @deprecated stub */
+	@Deprecated
 	public char[] getSpecialite() {
-		// TODO Stub de la méthode généré automatiquement
 		return null;
 	}
 }

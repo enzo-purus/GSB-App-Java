@@ -4,23 +4,27 @@ import gsb.modele.Medicament;
 import gsb.modele.dao.MedicamentDao;
 
 /**
- * TODO Pour changer le modeele de ce commentaire de type genere, allez :
- * Fenetre - Preferences - Java - Style de code - Modeles de code
+ * Règles métier liées aux médicaments : recherche avec contrôle du paramètre.
  */
 public class MedicamentService {
-	
-	public static Medicament rechercherMedicament(String unCodeMedicament){
-		Medicament unMedicament= null;
-		try{
-		if (unCodeMedicament==null) {
-            throw new Exception("Donnee obligatoire : code");
-        }
-		unMedicament= MedicamentDao.rechercher(unCodeMedicament);
-		}
-		catch(Exception e){
-			System.out.println( e.getMessage());
+
+	/**
+	 * Recherche un médicament par son dépôt légal.
+	 *
+	 * @param unCodeMedicament dépôt légal recherché
+	 * @return le médicament, ou {@code null} si le code est {@code null} ou
+	 *         inconnu
+	 */
+	public static Medicament rechercherMedicament(String unCodeMedicament) {
+		Medicament unMedicament = null;
+		try {
+			if (unCodeMedicament == null) {
+				throw new Exception("Donnee obligatoire : code");
+			}
+			unMedicament = MedicamentDao.rechercher(unCodeMedicament);
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
 		}
 		return unMedicament;
 	}
-	
 }

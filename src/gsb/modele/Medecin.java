@@ -1,26 +1,41 @@
 package gsb.modele;
 
+/**
+ * Médecin visité par les visiteurs médicaux (table {@code MEDECIN}).
+ */
 public class Medecin {
-	protected String codeMed ;
+
+	/** Code du médecin (clé primaire, ex. m001). */
+	protected String codeMed;
+	/** Nom de famille. */
 	protected String nom;
+	/** Prénom. */
 	protected String prenom;
+	/** Adresse postale (rue). */
 	protected String adresse;
+	/** Localité d'exercice (code postal et ville). */
 	protected Localite laLocalite;
+	/** Numéro de téléphone. */
 	protected String telephone;
+	/** Potentiel du médecin. */
 	protected String potentiel;
+	/** Spécialité complémentaire. */
 	protected String specialite;
+
 	/**
-	 * @param codeMed
-	 * @param nom
-	 * @param prenom
-	 * @param adresse
-	 * @param laLocalite
-	 * @param telephone
-	 * @param potentiel
-	 * @param specialite
+	 * Construit un médecin à partir de toutes ses données.
+	 *
+	 * @param codeMed    code du médecin
+	 * @param nom        nom de famille
+	 * @param prenom     prénom
+	 * @param adresse    adresse postale
+	 * @param laLocalite localité d'exercice
+	 * @param telephone  numéro de téléphone
+	 * @param potentiel  potentiel
+	 * @param specialite spécialité
 	 */
-	public Medecin(String codeMed, String nom, String prenom, String adresse, 
-			Localite laLocalite, String telephone, String potentiel, String specialite) {
+	public Medecin(String codeMed, String nom, String prenom, String adresse, Localite laLocalite,
+			String telephone, String potentiel, String specialite) {
 		this.codeMed = codeMed;
 		this.nom = nom;
 		this.prenom = prenom;
@@ -30,107 +45,94 @@ public class Medecin {
 		this.potentiel = potentiel;
 		this.specialite = specialite;
 	}
-	public Medecin(String string) {
-		// TODO Stub du constructeur généré automatiquement
-	}
+
 	/**
-	 * @return Renvoie codeMed.
+	 * Constructeur vide généré automatiquement : il ne renseigne rien.
+	 *
+	 * @param string non utilisé
+	 * @deprecated stub, à ne pas utiliser
 	 */
+	@Deprecated
+	public Medecin(String string) {
+	}
+
+	/** @return le code du médecin */
 	public String getCodeMed() {
 		return codeMed;
 	}
-	/**
-	 * @param codeMed codeMed à définir.
-	 */
+
+	/** @param codeMed le nouveau code */
 	public void setCodeMed(String codeMed) {
 		this.codeMed = codeMed;
 	}
-	/**
-	 * @return Renvoie nom.
-	 */
+
+	/** @return le nom de famille */
 	public String getNom() {
 		return nom;
 	}
-	/**
-	 * @param nom nom à définir.
-	 */
+
+	/** @param nom le nouveau nom */
 	public void setNom(String nom) {
 		this.nom = nom;
 	}
-	/**
-	 * @return Renvoie prenom.
-	 */
+
+	/** @return le prénom */
 	public String getPrenom() {
 		return prenom;
 	}
-	/**
-	 * @param prenom prenom à définir.
-	 */
+
+	/** @param prenom le nouveau prénom */
 	public void setPrenom(String prenom) {
 		this.prenom = prenom;
 	}
-	/**
-	 * @return Renvoie adresse.
-	 */
+
+	/** @return l'adresse postale */
 	public String getAdresse() {
 		return adresse;
 	}
-	/**
-	 * @param adresse adresse à définir.
-	 */
+
+	/** @param adresse la nouvelle adresse */
 	public void setAdresse(String adresse) {
 		this.adresse = adresse;
 	}
-	/**
-	 * @return Renvoie laLocalite.
-	 */
+
+	/** @return la localité d'exercice */
 	public Localite getLaLocalite() {
 		return laLocalite;
 	}
-	/**
-	 * @param laLocalite laLocalite à définir.
-	 */
+
+	/** @param laLocalite la nouvelle localité */
 	public void setLaLocalite(Localite laLocalite) {
 		this.laLocalite = laLocalite;
 	}
-	/**
-	 * @return Renvoie telephone.
-	 */
+
+	/** @return le numéro de téléphone */
 	public String getTelephone() {
 		return telephone;
 	}
-	/**
-	 * @param telephone telephone à définir.
-	 */
+
+	/** @param telephone le nouveau numéro de téléphone */
 	public void setTelephone(String telephone) {
 		this.telephone = telephone;
 	}
-	/**
-	 * @return Renvoie potentiel.
-	 */
+
+	/** @return le potentiel */
 	public String getPotentiel() {
 		return potentiel;
 	}
-	/**
-	 * @param potentiel potentiel à définir.
-	 */
+
+	/** @param potentiel le nouveau potentiel */
 	public void setPotentiel(String potentiel) {
 		this.potentiel = potentiel;
 	}
-	/**
-	 * @return Renvoie specialite.
-	 */
+
+	/** @return la spécialité */
 	public String getSpecialite() {
 		return specialite;
 	}
-	/**
-	 * @param specialite specialite à définir.
-	 */
+
+	/** @param specialite la nouvelle spécialité */
 	public void setSpecialite(String specialite) {
 		this.specialite = specialite;
 	}
-	
-	
-	
-
 }
