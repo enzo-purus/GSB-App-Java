@@ -23,15 +23,17 @@ public class ConnexionMySql { // DAO = Data Access Object
 	 * pour utiliser cette methode ecrire : ConnexionMySql.connecterBd()
 	 */
 	public static void connecterBd(){
-		//connexion a la base de donnees a partir de jdbc
+		// connexion a la base de donnees a partir de jdbc
 		String url = "jdbc:mysql://192.168.56.102:3306/GSBApp"; // url : chaine de connexion
-		// try permet d'essayer de lancer la connexion
-		try {Class.forName("com.mysql.cj.jdbc.Driver"); 
-			cnx = DriverManager.getConnection(url,"admindb","password"); 
-		} 
+		try {
+			Class.forName("com.mysql.cj.jdbc.Driver");
+			cnx = DriverManager.getConnection(url, "gsb_app", "password");
+		}
 		// si la connexion echoue un message d'erreur est affiche
-        catch(Exception e) {  System.out.println("Echec lors de la connexion");  } 
-
+		catch(Exception e) {
+			System.out.println("Echec lors de la connexion");
+			e.printStackTrace();
+		}
 	}
 	
 	/**
