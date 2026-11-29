@@ -20,6 +20,7 @@ import gsb.service.VisiteService;
 /**
  * Récapitulatif (lecture seule) d'une visite.
  */
+/** Construit la fenêtre : liste des visiteurs et tableau du stock (affiché au choix du visiteur). */
 public class JIFVisiteRecap extends JInternalFrame {
 
 	private static final long serialVersionUID = 1L;

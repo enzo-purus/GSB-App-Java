@@ -1,5 +1,17 @@
 package gsb.vue;
 
+/**
+ * Classe mère des fenêtres internes qui affichent la fiche d'un médicament
+ * (dépôt légal, nom commercial, composition, effets, contre-indications,
+ * famille).
+ */
+/** Construit la fenêtre vide : crée les étiquettes, les champs et le bouton FERMER. */
+/**
+ * Recopie les données d'un médicament dans les champs de la fenêtre.
+ *
+ * @param unMedicament le médicament à afficher
+ */
+/** Vide tous les champs de la fenêtre. */
 import gsb.modele.Medicament;
 
 import java.awt.BorderLayout;

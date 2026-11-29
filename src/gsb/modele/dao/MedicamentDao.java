@@ -89,15 +89,32 @@ public class MedicamentDao {
 	}
 
 	/**
-	 * Création d'un médicament : non implémentée.
+	 * Insère un nouveau médicament. Le prix de l'échantillon n'est pas saisi
+	 * dans le formulaire : il reste {@code NULL}.
 	 *
-	 * @param unNouveauMedicament non utilisé
-	 * @return toujours {@code null}
-	 * @deprecated stub, non implémenté
+	 * @param m le médicament à enregistrer
+	 * @return 1 si l'insertion a réussi, 0 sinon
 	 */
-	@Deprecated
-	public static char[] creer(Medicament unNouveauMedicament) {
-		return null;
+	public static int creer(Medicament m) {
+		int nb = ConnexionMySql.execReqMaj(
+				"insert into MEDICAMENT (MED_DEPOTLEGAL, MED_NOMCOMMERCIAL, MED_COMPOSITION, MED_EFFETS, "
+				+ "MED_CONTREINDIC, FAM_CODE, FAM_LIBELLE) values ("
+				+ sql(m.getDepotLegal()) + ", " + sql(m.getNomCommercial()) + ", " + sql(m.getComposition())
+				+ ", " + sql(m.getEffets()) + ", " + sql(m.getContreIndication()) + ", "
+				+ sql(m.getCodeFamille()) + ", " + sql(m.getLibellefamille()) + ")");
+		ConnexionMySql.fermerConnexionBd();
+		return nb;
+	}
+
+	/**
+	 * Valeur SQL d'un texte : protège les apostrophes, ou {@code NULL} si vide.
+	 *
+	 * @param s texte (peut être {@code null})
+	 * @return le texte entre apostrophes, ou {@code NULL}
+	 */
+	private static String sql(String s) {
+		return (s == null || s.isEmpty()) ? "NULL"
+				: "'" + s.replace("\\", "\\\\").replace("'", "''") + "'";
 	}
 
 	/**

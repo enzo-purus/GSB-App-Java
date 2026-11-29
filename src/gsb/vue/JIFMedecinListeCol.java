@@ -21,6 +21,14 @@ import javax.swing.JTextField;
  * TODO Pour changer le modeele de ce commentaire de type genere, allez :
  * Fenetre - Preferences - Java - Style de code - Modeles de code
  */
+/**
+ * Liste des médecins (version « collection ») avec ouverture de la fiche à
+ * partir d'un code saisi. Non utilisée par le menu : la version à dictionnaire
+ * {@link JIFMedecinListeDic} est celle proposée à l'utilisateur.
+ */
+/**
+ * @param uneFenetreContainer le menu principal, utilisé pour ouvrir la fiche
+ */
 public class JIFMedecinListeCol extends JInternalFrame implements ActionListener {
 
 	private static final long serialVersionUID = 1L;

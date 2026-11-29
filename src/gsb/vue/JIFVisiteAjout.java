@@ -20,6 +20,8 @@ import gsb.service.VisiteService;
  * Création (planification) d'une visite. Le commentaire n'est pas saisi :
  * la visite n'est pas encore effectuée.
  */
+/** Construit la fenêtre : liste des visiteurs et tableau du stock (affiché au choix du visiteur). */
+/** Construit la fenêtre : choisir une référence charge la visite. */
 public class JIFVisiteAjout extends JInternalFrame {
 
 	private static final long serialVersionUID = 1L;

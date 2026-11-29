@@ -1,5 +1,12 @@
 package gsb.vue;
 
+/**
+ * Liste des médicaments, filtrable par famille grâce à une liste déroulante
+ * (le tableau se met à jour dès qu'on choisit une famille).
+ */
+/**
+ * @param uneFenetreContainer le menu principal
+ */
 import gsb.modele.Medicament;
 import gsb.modele.dao.MedicamentDao;
 

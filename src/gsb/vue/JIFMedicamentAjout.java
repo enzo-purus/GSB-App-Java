@@ -1,15 +1,10 @@
 package gsb.vue;
 
-import gsb.modele.Medicament;
-import gsb.modele.dao.MedicamentDao;
-
 import java.awt.BorderLayout;
-import java.awt.Container;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JInternalFrame;
 import javax.swing.JLabel;
@@ -17,122 +12,112 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-public class JIFMedicamentAjout extends JInternalFrame implements ActionListener {
+import gsb.service.MedicamentService;
 
-    private static final long serialVersionUID = 1L;
+/**
+ * Formulaire d'ajout d'un médicament. Le bouton AJOUTER reste grisé tant que
+ * le dépôt légal et le nom commercial ne sont pas remplis. En cas d'erreur, un
+ * message précis s'affiche et le curseur est replacé dans le champ concerné.
+ */
+public class JIFMedicamentAjout extends JInternalFrame {
 
-    protected JPanel p;
-    protected JPanel pTexte;
-    protected JPanel pBoutons;
+	private static final long serialVersionUID = 1L;
 
-    protected JLabel JLdepotLegal;
-    protected JLabel JLnomCommercial;
-    protected JLabel JLcomposition;
-    protected JLabel JLeffets;
-    protected JLabel JLcontreIndication;
-    protected JLabel JLcodeFamille;
-    protected JLabel JLlibellefamille;
+	private JTextField jtDepotLegal = new JTextField();
+	private JTextField jtNomCommercial = new JTextField();
+	private JTextField jtComposition = new JTextField();
+	private JTextField jtEffets = new JTextField();
+	private JTextField jtContreIndication = new JTextField();
+	private JTextField jtCodeFamille = new JTextField();
+	private JTextField jtLibelleFamille = new JTextField();
+	private JButton jbAjouter;
 
-    protected JTextField JTdepotLegal;
-    protected JTextField JTnomCommercial;
-    protected JTextField JTcomposition;
-    protected JTextField JTeffets;
-    protected JTextField JTcontreIndication;
-    protected JTextField JTcodeFamille;
-    protected JTextField JTlibellefamille;
+	/** Construit le formulaire (champs obligatoires marqués d'une étoile). */
+	public JIFMedicamentAjout() {
+		super("Ajout d'un médicament", true, true, true, true);
 
-    protected JButton jbAjouter;
+		JPanel pChamps = new JPanel(new GridLayout(0, 2, 5, 8));
+		pChamps.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+		pChamps.add(new JLabel("Dépôt légal *"));
+		pChamps.add(jtDepotLegal);
+		pChamps.add(new JLabel("Nom commercial *"));
+		pChamps.add(jtNomCommercial);
+		pChamps.add(new JLabel("Composition"));
+		pChamps.add(jtComposition);
+		pChamps.add(new JLabel("Effets"));
+		pChamps.add(jtEffets);
+		pChamps.add(new JLabel("Contre indications"));
+		pChamps.add(jtContreIndication);
+		pChamps.add(new JLabel("Code Famille"));
+		pChamps.add(jtCodeFamille);
+		pChamps.add(new JLabel("Libellé famille"));
+		pChamps.add(jtLibelleFamille);
 
-    public JIFMedicamentAjout() {
-        p = new JPanel(new BorderLayout(10, 10));
-        pTexte = new JPanel(new GridLayout(7, 2, 5, 5));
-        pBoutons = new JPanel(new FlowLayout(FlowLayout.CENTER));
+		jbAjouter = new JButton("AJOUTER");
+		jbAjouter.setEnabled(false);
+		jbAjouter.addActionListener(e -> ajouter());
+		JPanel pBas = new JPanel(new FlowLayout(FlowLayout.CENTER));
+		pBas.add(jbAjouter);
 
-        JLdepotLegal = new JLabel("Dépôt légal");
-        JLnomCommercial = new JLabel("Nom commercial");
-        JLcomposition = new JLabel("Composition");
-        JLeffets = new JLabel("Effets");
-        JLcontreIndication = new JLabel("Contre indications");
-        JLcodeFamille = new JLabel("Code Famille");
-        JLlibellefamille = new JLabel("Libellé famille");
+		Runnable maj = () -> jbAjouter.setEnabled(
+				!jtDepotLegal.getText().trim().isEmpty() && !jtNomCommercial.getText().trim().isEmpty());
+		JIFVisiteur.surveillerSaisie(jtDepotLegal, maj);
+		JIFVisiteur.surveillerSaisie(jtNomCommercial, maj);
 
-        JTdepotLegal = new JTextField(20);
-        JTnomCommercial = new JTextField(20);
-        JTcomposition = new JTextField(20);
-        JTeffets = new JTextField(20);
-        JTcontreIndication = new JTextField(20);
-        JTcodeFamille = new JTextField(20);
-        JTlibellefamille = new JTextField(20);
+		getContentPane().add(pChamps, BorderLayout.CENTER);
+		getContentPane().add(pBas, BorderLayout.SOUTH);
+	}
 
-        pTexte.add(JLdepotLegal);
-        pTexte.add(wrapTf(JTdepotLegal));
-        pTexte.add(JLnomCommercial);
-        pTexte.add(wrapTf(JTnomCommercial));
-        pTexte.add(JLcomposition);
-        pTexte.add(wrapTf(JTcomposition));
-        pTexte.add(JLeffets);
-        pTexte.add(wrapTf(JTeffets));
-        pTexte.add(JLcontreIndication);
-        pTexte.add(wrapTf(JTcontreIndication));
-        pTexte.add(JLcodeFamille);
-        pTexte.add(wrapTf(JTcodeFamille));
-        pTexte.add(JLlibellefamille);
-        pTexte.add(wrapTf(JTlibellefamille));
+	/** Contrôle et enregistre le médicament, puis informe l'utilisateur. */
+	private void ajouter() {
+		try {
+			MedicamentService.ajouterMedicament(jtDepotLegal.getText().trim(), jtNomCommercial.getText().trim(),
+					jtComposition.getText().trim(), jtEffets.getText().trim(),
+					jtContreIndication.getText().trim(), jtCodeFamille.getText().trim(),
+					jtLibelleFamille.getText().trim());
+			JOptionPane.showMessageDialog(this, "Médicament ajouté avec succès.", "Ajout réussi",
+					JOptionPane.INFORMATION_MESSAGE);
+			viderChamps();
+		} catch (Exception ex) {
+			JOptionPane.showMessageDialog(this, ex.getMessage(), "Erreur de saisie", JOptionPane.ERROR_MESSAGE);
+			JTextField cible = champEnErreur(ex.getMessage());
+			cible.requestFocusInWindow();
+			cible.selectAll();
+		}
+	}
 
-        // Création explicite du bouton AJOUTER
-        jbAjouter = new JButton("AJOUTER");
-        jbAjouter.addActionListener(this);
-        pBoutons.add(jbAjouter);
+	/**
+	 * Détermine le champ à remettre au premier plan d'après le message d'erreur.
+	 *
+	 * @param message message de l'exception du service
+	 * @return le champ concerné (le dépôt légal par défaut)
+	 */
+	private JTextField champEnErreur(String message) {
+		if (message.contains("nom commercial")) {
+			return jtNomCommercial;
+		} else if (message.contains("composition")) {
+			return jtComposition;
+		} else if (message.contains("effets")) {
+			return jtEffets;
+		} else if (message.contains("contre-indications")) {
+			return jtContreIndication;
+		} else if (message.contains("code famille")) {
+			return jtCodeFamille;
+		} else if (message.contains("libellé famille")) {
+			return jtLibelleFamille;
+		}
+		return jtDepotLegal;
+	}
 
-        JPanel pCenter = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        pCenter.add(pTexte);
-
-        p.add(pCenter, BorderLayout.CENTER);
-        p.add(pBoutons, BorderLayout.SOUTH);
-
-        Container contentPane = getContentPane();
-        contentPane.add(p);
-    }
-
-    private JPanel wrapTf(JTextField tf) {
-        JPanel jp = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
-        jp.add(tf);
-        return jp;
-    }
-
-    public void viderText() {
-        JTdepotLegal.setText("");
-        JTnomCommercial.setText("");
-        JTcomposition.setText("");
-        JTeffets.setText("");
-        JTcontreIndication.setText("");
-        JTcodeFamille.setText("");
-        JTlibellefamille.setText("");
-    }
-
-    @Override
-    public void actionPerformed(ActionEvent e) {
-        if (e.getSource() == jbAjouter) {
-            String depotLegal = JTdepotLegal.getText().trim();
-            String nomCommercial = JTnomCommercial.getText().trim();
-            String composition = JTcomposition.getText().trim();
-            String effets = JTeffets.getText().trim();
-            String contreIndication = JTcontreIndication.getText().trim();
-            String codeFamille = JTcodeFamille.getText().trim();
-            String libelleFamille = JTlibellefamille.getText().trim();
-
-            if (depotLegal.isEmpty() || nomCommercial.isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Le dépôt légal et le nom commercial sont obligatoires.", "Erreur de saisie", JOptionPane.ERROR_MESSAGE);
-                return;
-            }
-
-Medicament unMedicament = new Medicament(depotLegal, nomCommercial, composition, effets, contreIndication, codeFamille, libelleFamille);
-            
-            // Si la méthode est void ou boolean, on appelle simplement la méthode :
-            MedicamentDao.creer(unMedicament);
-            
-            JOptionPane.showMessageDialog(this, "Médicament ajouté avec succès !", "Succès", JOptionPane.INFORMATION_MESSAGE);
-            viderText();
-        }
-    }
+	/** Vide tous les champs et replace le curseur sur le dépôt légal. */
+	private void viderChamps() {
+		jtDepotLegal.setText("");
+		jtNomCommercial.setText("");
+		jtComposition.setText("");
+		jtEffets.setText("");
+		jtContreIndication.setText("");
+		jtCodeFamille.setText("");
+		jtLibelleFamille.setText("");
+		jtDepotLegal.requestFocusInWindow();
+	}
 }

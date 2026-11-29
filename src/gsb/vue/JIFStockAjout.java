@@ -21,6 +21,8 @@ import gsb.service.StockerService;
 /**
  * Ajout d'échantillons de médicaments au stock d'un visiteur.
  */
+/** Construit la fenêtre : liste des visiteurs et tableau du stock (affiché au choix du visiteur). */
+/** Construit le formulaire : la référence suivante est proposée, le bouton reste grisé tant que la référence ou la date est vide. */
 public class JIFStockAjout extends JInternalFrame {
 
 	private static final long serialVersionUID = 1L;

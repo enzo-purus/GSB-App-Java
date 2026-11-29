@@ -23,6 +23,10 @@ import gsb.service.VisiteService;
  * Mise à jour d'une visite : commentaire et 2 médicaments offerts au maximum
  * (le stock du visiteur est diminué).
  */
+/** Construit la fenêtre : liste des visiteurs et tableau du stock (affiché au choix du visiteur). */
+/**
+ * @param menu le menu principal, utilisé pour ouvrir le récapitulatif
+ */
 public class JIFVisiteMaj extends JInternalFrame {
 
 	private static final long serialVersionUID = 1L;

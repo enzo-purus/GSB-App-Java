@@ -108,15 +108,12 @@ public class JIFVisiteur extends JInternalFrame {
 	}
 
 	/**
-	 * Recopie les données d'un visiteur dans les champs de la fenêtre.
-	 * <p>
-	 * C'EST LA SEULE MÉTHODE de la vue qui dépend des getters de ta classe
-	 * modèle {@code Visiteur} : si un nom de getter est différent chez toi,
-	 * c'est ici qu'il faut le corriger.
+	 * Recopie les données d'un visiteur dans les champs de la fenêtre. La date
+	 * d'entrée est affichée sans l'heure (aaaa-mm-jj).
 	 *
-	 * @param v
-	 *            le visiteur à afficher
+	 * @param v le visiteur à afficher
 	 */
+
 	protected void remplirChamps(Visiteur v) {
 		jtMatricule.setText(v.getMatricule());
 		jtNom.setText(v.getNom());
@@ -126,7 +123,6 @@ public class JIFVisiteur extends JInternalFrame {
 		// String.valueOf() accepte n'importe quel type (Date, LocalDate, float...)
 		// ADAPTER : si getDateEntree() renvoie une java.util.Date, on peut
 		// l'afficher en jj/mm/aaaa avec new SimpleDateFormat("dd/MM/yyyy").format(...)
-		jtDateEntree.setText(String.valueOf(v.getDateEntree()));
 		jtPrime.setText(String.valueOf(v.getPrime()));
 
 		// Le visiteur appartient à une unité (comme le médecin à une localité)

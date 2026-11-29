@@ -19,6 +19,8 @@ import gsb.modele.dao.VisiteurDao;
 /**
  * Stock d'échantillons de médicaments pour un visiteur.
  */
+/** Construit la fenêtre : liste des visiteurs et tableau du stock (affiché au choix du visiteur). */
+/** Construit le formulaire : le bouton reste grisé tant que la quantité est vide. */
 public class JIFStockVisiteur extends JInternalFrame {
 
 	private static final long serialVersionUID = 1L;

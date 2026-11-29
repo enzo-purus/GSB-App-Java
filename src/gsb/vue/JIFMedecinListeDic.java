@@ -29,6 +29,13 @@ import javax.swing.event.ListSelectionListener;
  * TODO Pour changer le modeele de ce commentaire de type genere, allez :
  * Fenetre - Preferences - Java - Style de code - Modeles de code
  */
+/**
+ * Liste de tous les médecins (code, nom, prénom, ville), avec ouverture de la
+ * fiche détaillée à partir du code saisi.
+ */
+/**
+ * @param uneFenetreContainer le menu principal, utilisé pour ouvrir la fiche
+ */
 public class JIFMedecinListeDic extends JInternalFrame implements ActionListener {
 
 	private static final long serialVersionUID = 1L;

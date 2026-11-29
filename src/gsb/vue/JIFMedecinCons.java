@@ -15,6 +15,16 @@ import javax.swing.event.InternalFrameEvent;
  * TODO Pour changer le modeele de ce commentaire de type genere, allez :
  * Fenetre - Preferences - Java - Style de code - Modeles de code
  */
+/**
+ * Consultation des médecins un par un, avec les boutons Premier, Précédent,
+ * Suivant et Dernier.
+ */
+/** Construit la fenêtre et affiche le premier médecin s'il en existe un. */
+/**
+ * Réagit aux clics sur les boutons de navigation.
+ *
+ * @param evt l'événement du bouton cliqué
+ */
 public class JIFMedecinCons extends JIFMedecin  implements ActionListener {
 	
 	/**

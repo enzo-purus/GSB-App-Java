@@ -21,6 +21,7 @@ import gsb.service.AuthService;
  * Fenêtre de connexion affichée avant le menu principal.
  * Trois essais maximum, puis l'application se ferme.
  */
+/** Construit la fenêtre : liste des visiteurs et tableau du stock (affiché au choix du visiteur). */
 public class JDialogLogin extends JDialog {
 
 	private static final long serialVersionUID = 1L;

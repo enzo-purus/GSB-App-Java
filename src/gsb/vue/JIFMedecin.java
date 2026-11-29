@@ -15,6 +15,12 @@ import javax.swing.JTextField;
  * TODO Pour changer le modeele de ce commentaire de type genere, allez :
  * Fenetre - Preferences - Java - Style de code - Modeles de code
  */
+/**
+ * Classe mère des fenêtres internes qui affichent la fiche d'un médecin :
+ * étiquettes et champs (code, nom, prénom, adresse, code postal, ville,
+ * téléphone, potentiel, spécialité) et méthodes pour les remplir ou les vider.
+ */
+/** Construit la fenêtre vide : crée les étiquettes, les champs et les panneaux. */
 public class JIFMedecin extends JInternalFrame  {
 	/**
 	 * Commentaire pour <code>serialVersionUID</code>
@@ -33,8 +39,7 @@ public class JIFMedecin extends JInternalFrame  {
     protected JLabel JLville;
     protected JLabel JLtelephone;
     protected JLabel JLpotentiel;
-    protected JLabel JLspecialite
-    ;
+    protected JLabel JLspecialite;
     
 	protected JTextField JTcode;
 	protected JTextField JTnom;
@@ -99,6 +104,13 @@ public class JIFMedecin extends JInternalFrame  {
          contentPane.add(p);
 
 	}
+    
+    /**
+     * Recopie les données d'un médecin dans les champs de la fenêtre.
+     *
+     * @param unMedecin le médecin à afficher (sa localité doit être renseignée)
+     */
+    /** Vide tous les champs de la fenêtre. */
     
     public void remplirText(Medecin unMedecin) 	
     {  // methode qui permet de remplir les zones de texte a partir des valeurs passees en parametres

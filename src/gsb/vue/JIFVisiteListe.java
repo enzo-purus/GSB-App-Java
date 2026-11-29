@@ -21,6 +21,8 @@ import gsb.service.VisiteService;
 /**
  * Liste des visites d'un visiteur pour une date.
  */
+/** Construit la fenêtre : liste des visiteurs et tableau du stock (affiché au choix du visiteur). */
+/** Construit la fenêtre de connexion (modale) : le bouton est grisé tant que le login ou le mot de passe est vide. */
 public class JIFVisiteListe extends JInternalFrame {
 
 	private static final long serialVersionUID = 1L;
