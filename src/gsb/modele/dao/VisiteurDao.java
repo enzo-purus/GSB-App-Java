@@ -7,19 +7,34 @@ import java.util.HashMap;
 
 import gsb.modele.Visiteur;
 
+/**
+ * Accès à la table {@code VISITEUR} : recherche, liste, création et
+ * authentification.
+ * <p>
+ * Cette classe ne contient aucune règle métier : les contrôles de saisie sont
+ * faits par {@link gsb.service.VisiteurService}. Les requêtes passent par
+ * {@link ConnexionMySql}.
+ */
 public class VisiteurDao {
-	/**
-	 * Recherche un visiteur par son matricule.
-	 *
-	 * @param matricule le matricule (4 caractères)
-	 * @return le visiteur, ou null s'il n'existe pas
-	 */
 
-	/** Double les apostrophes pour qu'une saisie comme "D'Arc" ne casse pas la requête. */
+	/**
+	 * Double les apostrophes d'une saisie pour qu'un texte comme « D'Arc » ne
+	 * casse pas la requête SQL.
+	 *
+	 * @param s texte à protéger (peut être {@code null})
+	 * @return le texte protégé, ou une chaîne vide si {@code s} est {@code null}
+	 */
 	private static String esc(String s) {
 		return s == null ? "" : s.replace("\\", "\\\\").replace("'", "''");
 	}
 
+	/**
+	 * Recherche un visiteur par son matricule.
+	 *
+	 * @param matricule le matricule (4 caractères)
+	 * @return le visiteur, ou {@code null} s'il n'existe pas ou si la requête
+	 *         échoue
+	 */
 	public static Visiteur rechercher(String matricule) {
 		Visiteur unVisiteur = null;
 		ResultSet rs = ConnexionMySql.execReqSelection(
@@ -51,6 +66,11 @@ public class VisiteurDao {
 		return unVisiteur;
 	}
 
+	/**
+	 * Retourne tous les visiteurs sous forme de liste.
+	 *
+	 * @return la liste des visiteurs (vide si la requête échoue)
+	 */
 	public static ArrayList<Visiteur> retournerCollectionDesVisiteur() {
 		ArrayList<Visiteur> collection = new ArrayList<Visiteur>();
 		ResultSet rs = ConnexionMySql.execReqSelection("select MATRICULE from VISITEUR");
@@ -68,6 +88,12 @@ public class VisiteurDao {
 		return collection;
 	}
 
+	/**
+	 * Retourne tous les visiteurs sous forme de dictionnaire.
+	 *
+	 * @return une table associant chaque matricule à son visiteur (vide si la
+	 *         requête échoue)
+	 */
 	public static HashMap<String, Visiteur> retournerDictionnaireDesVisiteur() {
 		HashMap<String, Visiteur> dico = new HashMap<String, Visiteur>();
 		ResultSet rs = ConnexionMySql.execReqSelection("select MATRICULE from VISITEUR");
@@ -88,9 +114,10 @@ public class VisiteurDao {
 
 	/**
 	 * Insère un nouveau visiteur. La date doit déjà être au format
-	 * aaaa-mm-jj (le service s'en charge) et la prime vide ou numérique.
-	 * Le code postal n'est pas saisi dans le formulaire : il reste NULL.
+	 * aaaa-mm-jj (le service s'en charge) et la prime vide ou numérique. Le
+	 * code postal n'est pas saisi dans le formulaire : il reste {@code NULL}.
 	 *
+	 * @param v le visiteur à enregistrer
 	 * @return 1 si l'insertion a réussi, 0 sinon
 	 */
 	public static int creer(Visiteur v) {
@@ -104,11 +131,14 @@ public class VisiteurDao {
 		ConnexionMySql.fermerConnexionBd();
 		return nb;
 	}
-	
+
 	/**
-	 * Vérifie un couple login / mot de passe (casse respectée).
+	 * Vérifie un couple login / mot de passe (la casse est respectée).
 	 *
-	 * @return le visiteur correspondant, ou null si les identifiants sont faux
+	 * @param login identifiant saisi
+	 * @param mdp   mot de passe saisi
+	 * @return le visiteur correspondant, ou {@code null} si les identifiants
+	 *         sont faux ou si la base est inaccessible
 	 */
 	public static Visiteur authentifier(String login, String mdp) {
 		String matricule = null;

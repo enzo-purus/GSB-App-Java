@@ -8,8 +8,20 @@ import java.util.Map;
 import gsb.modele.Visiteur;
 import gsb.modele.dao.VisiteurDao;
 
+/**
+ * Règles métier liées aux visiteurs : recherche, liste et ajout avec contrôle
+ * des saisies. Cette classe fait le lien entre les fenêtres
+ * ({@code gsb.vue}) et {@link VisiteurDao}.
+ */
 public class VisiteurService {
 
+	/**
+	 * Recherche un visiteur par son matricule.
+	 *
+	 * @param unCodeVisiteur matricule recherché
+	 * @return le visiteur, ou {@code null} si le matricule est {@code null} ou
+	 *         inconnu
+	 */
 	public static Visiteur rechercherVisiteur(String unCodeVisiteur) {
 		Visiteur unVisiteur = null;
 		try {
@@ -23,16 +35,37 @@ public class VisiteurService {
 		return unVisiteur;
 	}
 
+	/**
+	 * Retourne tous les visiteurs.
+	 *
+	 * @return une table associant chaque matricule à son visiteur
+	 */
 	public static Map<String, Visiteur> rechercherTousLesVisiteurs() {
 		return VisiteurDao.retournerDictionnaireDesVisiteur();
 	}
 
 	/**
 	 * Contrôle les règles métier puis enregistre le visiteur.
+	 * <p>
+	 * Règles : matricule obligatoire et unique (4 caractères maximum), nom,
+	 * prénom et login obligatoires (50 caractères maximum), mot de passe de 8 à
+	 * 20 caractères, date d'entrée valide, prime positive ou vide, code unité
+	 * obligatoire (4 caractères maximum).
 	 *
-	 * @param date  au format jj/mm/aaaa (saisie de l'utilisateur)
-	 * @param prime vide ou nombre positif
-	 * @throws Exception avec un message clair si une règle n'est pas respectée
+	 * @param matricule matricule du nouveau visiteur
+	 * @param nom       nom de famille
+	 * @param prenom    prénom
+	 * @param login     identifiant de connexion
+	 * @param mdp       mot de passe (8 caractères minimum)
+	 * @param telephone numéro de téléphone (20 caractères maximum, facultatif)
+	 * @param adresse   adresse (50 caractères maximum, facultative)
+	 * @param date      date d'entrée au format jj/mm/aaaa (saisie de l'utilisateur)
+	 * @param prime     vide ou nombre positif (arrondi à l'entier)
+	 * @param codeUnite code de l'unité
+	 * @param nomUnite  nom de l'unité (facultatif)
+	 * @throws Exception avec un message clair si une règle n'est pas respectée,
+	 *                   si le matricule existe déjà ou si l'écriture en base
+	 *                   échoue
 	 */
 	public static void ajouterVisiteur(String matricule, String nom, String prenom, String login, String mdp,
 			String telephone, String adresse, String date, String prime, String codeUnite, String nomUnite)
