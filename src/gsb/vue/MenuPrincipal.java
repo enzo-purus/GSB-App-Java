@@ -25,7 +25,7 @@ public class MenuPrincipal extends JFrame implements ActionListener {
 	protected JDesktopPane desktopPane;
 	protected JMenuBar mbar;
 
-	public MenuPrincipal() {
+	public MenuPrincipal() { 
 
 		myJInternalFrame = new JInternalFrame(); // une seule JInternalFrame à la fois
 		desktopPane = new JDesktopPane();
@@ -47,7 +47,13 @@ public class MenuPrincipal extends JFrame implements ActionListener {
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 	}
 
-	/** Crée un menu et ses entrées (chaque entrée écoute cette fenêtre). */
+	/**
+	 * Crée un menu et ses entrées ; chaque entrée écoute cette fenêtre.
+	 *
+	 * @param titre   titre du menu
+	 * @param entrees libellés des entrées, dans l'ordre d'affichage
+	 * @return le menu construit
+	 */
 	private JMenu creerMenu(String titre, String... entrees) {
 		JMenu menu = new JMenu(titre);
 		for (String libelle : entrees) {
@@ -58,6 +64,11 @@ public class MenuPrincipal extends JFrame implements ActionListener {
 		return menu;
 	}
 
+	/**
+	 * Ouvre la fenêtre correspondant à l'entrée de menu choisie.
+	 *
+	 * @param evt l'événement de l'entrée de menu cliquée
+	 */
 	@Override
 	public void actionPerformed(ActionEvent evt) {
 		if (!(evt.getSource() instanceof JMenuItem)) {
@@ -99,6 +110,16 @@ public class MenuPrincipal extends JFrame implements ActionListener {
 		}
 	}
 
+	/**
+	 * Construit la fenêtre principale : bureau et barre de menus (Medecins,
+	 * Medicaments, Visiteur, Visites).
+	 */
+	/**
+	 * Affiche une fenêtre interne en remplaçant la précédente (une seule
+	 * fenêtre est ouverte à la fois).
+	 *
+	 * @param uneFenetre la fenêtre à afficher
+	 */
 	public void ouvrirFenetre(JInternalFrame uneFenetre) {
 		myJInternalFrame.dispose(); // la fenêtre précédente est libérée
 		myJInternalFrame = uneFenetre;

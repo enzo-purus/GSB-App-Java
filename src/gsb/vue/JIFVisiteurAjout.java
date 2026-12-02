@@ -129,7 +129,6 @@ public class JIFVisiteurAjout extends JIFVisiteur {
 
 		// ----- 2) Appel du service (règles métier + écriture en base) -----
 		try {
-			// ADAPTER : adapte cet appel à la signature de TON service.
 			// On lui passe les valeurs brutes (String) : c'est lui qui convertit
 			// (date, prime...), vérifie les règles et construit l'objet Visiteur.
 			VisiteurService.ajouterVisiteur(jtMatricule.getText().trim(), jtNom.getText().trim(),

@@ -41,6 +41,11 @@ public class JIFVisiteurFiche extends JIFVisiteur implements ActionListener {
 		pBas.add(jbFermer);
 	}
 
+	/**
+	 * Ferme la fiche quand on clique sur le bouton FERMER.
+	 *
+	 * @param e l'événement du bouton cliqué
+	 */
 	@Override
 	public void actionPerformed(ActionEvent e) {
 		if (e.getSource() == jbFermer) {
