@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"gsb.modele"},{"l":"gsb.modele.dao"},{"l":"gsb.service"},{"l":"gsb.utils"},{"l":"gsb.vue"}];updateSearchResults();
