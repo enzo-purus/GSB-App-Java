@@ -20,11 +20,6 @@ import javax.swing.event.InternalFrameEvent;
  * Suivant et Dernier.
  */
 /** Construit la fenêtre et affiche le premier médecin s'il en existe un. */
-/**
- * Réagit aux clics sur les boutons de navigation.
- *
- * @param evt l'événement du bouton cliqué
- */
 public class JIFMedecinCons extends JIFMedecin  implements ActionListener {
 	
 	/**
@@ -73,6 +68,11 @@ public class JIFMedecinCons extends JIFMedecin  implements ActionListener {
         });
     }
 	
+    /**
+     * Réagit aux clics sur les boutons de navigation.
+     *
+     * @param evt l'événement du bouton cliqué
+     */
     public void actionPerformed(ActionEvent evt) { 
 		Object source = evt.getSource();
    		if (source == premier){

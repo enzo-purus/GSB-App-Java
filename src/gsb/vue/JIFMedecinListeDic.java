@@ -33,9 +33,6 @@ import javax.swing.event.ListSelectionListener;
  * Liste de tous les médecins (code, nom, prénom, ville), avec ouverture de la
  * fiche détaillée à partir du code saisi.
  */
-/**
- * @param uneFenetreContainer le menu principal, utilisé pour ouvrir la fiche
- */
 public class JIFMedecinListeDic extends JInternalFrame implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
@@ -52,6 +49,11 @@ public class JIFMedecinListeDic extends JInternalFrame implements ActionListener
 	protected MenuPrincipal fenetreContainer;
 	protected JTable table;
 
+	/**
+	 * Construit la fenêtre : charge les médecins et remplit le tableau.
+	 *
+	 * @param uneFenetreContainer le menu principal, utilisé pour ouvrir la fiche
+	 */
 	public JIFMedecinListeDic(MenuPrincipal uneFenetreContainer) {
 
 		fenetreContainer = uneFenetreContainer;

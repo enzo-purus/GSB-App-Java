@@ -1,4 +1,3 @@
-
 package gsb.utils;
 
 import java.text.SimpleDateFormat;
@@ -48,7 +47,7 @@ public class ValidationUtils {
     /**
      * Vérifie qu'une chaîne représente un entier.
      *
-     * @param chaine texte à contrôler
+     * @param email adresse à contrôler
      * @return {@code true} si le texte est un entier
      */
 
@@ -87,7 +86,7 @@ public class ValidationUtils {
     /**
      * Vérifie qu'une chaîne représente un entier.
      *
-     * @param chaine texte à contrôler
+     * @param telephone numéro à contrôler
      * @return {@code true} si le texte est un entier
      */
 
@@ -127,7 +126,7 @@ public class ValidationUtils {
     /**
      * Vérifie qu'une chaîne représente un entier.
      *
-     * @param chaine texte à contrôler
+     * @param codePostal code à contrôler
      * @return {@code true} si le texte est un entier
      */
     
@@ -166,7 +165,7 @@ public class ValidationUtils {
     /**
      * Vérifie qu'une chaîne représente un entier.
      *
-     * @param chaine texte à contrôler
+     * @param uneDate date à contrôler
      * @return {@code true} si le texte est un entier
      */
     

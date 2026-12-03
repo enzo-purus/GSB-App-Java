@@ -31,7 +31,11 @@ public class Localite {
 	public Localite(String string) {
 	}
 
-	/** @return le code postal */
+	/**
+	 * Retourne le code postal.
+	 *
+	 * @return le code postal
+	 */
 	public String getCodePostal() {
 		return codePostal;
 	}

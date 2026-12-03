@@ -71,7 +71,7 @@ public class JIFMedicament extends JInternalFrame {
         JTcodeFamille = new JTextField(20);
         JTlibellefamille = new JTextField(20);
          
-        // Astuce : on enveloppe chaque champ dans un FlowLayout à gauche pour éviter qu'il ne s'étire en largeur
+        // On enveloppe chaque champ dans un FlowLayout à gauche pour éviter qu'il ne s'étire en largeur
         pTexte.add(JLdepotLegal);
         pTexte.add(wrapTf(JTdepotLegal));
         pTexte.add(JLnomCommercial);

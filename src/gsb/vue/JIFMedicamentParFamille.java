@@ -53,7 +53,7 @@ public class JIFMedicamentParFamille extends JInternalFrame implements ActionLis
 			lesMedicaments = new ArrayList<Medicament>();
 		}
 
-		// 1. Panneau du HAUT : Liste déroulante des familles dynamique
+		// 1. Panneau du HAUT : Liste déroulante des familles
 		pNord = new JPanel();
 		JLfamille = new JLabel("Famille");
 		

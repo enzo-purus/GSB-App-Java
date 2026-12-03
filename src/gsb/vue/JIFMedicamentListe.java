@@ -17,10 +17,6 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 
-/**
- * TODO Pour changer le modeele de ce commentaire de type genere, allez :
- * Fenetre - Preferences - Java - Style de code - Modeles de code
- */
 public class JIFMedicamentListe extends JInternalFrame implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
@@ -78,9 +74,6 @@ public class JIFMedicamentListe extends JInternalFrame implements ActionListener
 		contentPane.add(p);
 	}
 
-	/* (non-Javadoc)
-	 * @see java.awt.event.ActionListener#actionPerformed(java.awt.event.ActionEvent)
-	 */
 	@Override
 	public void actionPerformed(ActionEvent arg0) {
 		Object source = arg0.getSource();

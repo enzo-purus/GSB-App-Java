@@ -26,9 +26,6 @@ import javax.swing.JTextField;
  * partir d'un code saisi. Non utilisée par le menu : la version à dictionnaire
  * {@link JIFMedecinListeDic} est celle proposée à l'utilisateur.
  */
-/**
- * @param uneFenetreContainer le menu principal, utilisé pour ouvrir la fiche
- */
 public class JIFMedecinListeCol extends JInternalFrame implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
@@ -43,6 +40,11 @@ public class JIFMedecinListeCol extends JInternalFrame implements ActionListener
 	protected JButton JBafficherFiche;
 	protected MenuPrincipal fenetreContainer;
 
+	/**
+	 * Construit la fenêtre : charge les médecins et remplit le tableau.
+	 *
+	 * @param uneFenetreContainer le menu principal, utilisé pour ouvrir la fiche
+	 */
 	public JIFMedecinListeCol(MenuPrincipal uneFenetreContainer) {
 
 		fenetreContainer = uneFenetreContainer;

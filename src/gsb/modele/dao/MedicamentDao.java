@@ -93,7 +93,7 @@ public class MedicamentDao {
 	 * dans le formulaire : il reste {@code NULL}.
 	 *
 	 * @param m le médicament à enregistrer
-	 * @return 1 si l'insertion a réussi, 0 sinon
+	 * @return 1 si l'insertion a réussi, sinon 0
 	 */
 	public static int creer(Medicament m) {
 		int nb = ConnexionMySql.execReqMaj(

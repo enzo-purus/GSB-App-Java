@@ -9,12 +9,14 @@ import java.awt.event.ActionListener;
  * Liste des médicaments (code, nom, famille) avec ouverture de la fiche
  * détaillée à partir du code saisi.
  */
-/**
- * @param uneFenetreContainer le menu principal, utilisé pour ouvrir la fiche
- */
 public class JIFMedicamentFiche extends JIFMedicament implements ActionListener {
     private static final long serialVersionUID = 1L;
 
+    /**
+     * Construit la fiche d'un médicament en lecture seule.
+     *
+     * @param unMedicament le médicament à afficher
+     */
     public JIFMedicamentFiche(Medicament unMedicament) {
         super();
         this.remplirText(unMedicament);

@@ -18,9 +18,6 @@ import gsb.service.VisiteService;
  * Liste des médecins à revoir (pas visités depuis plus de 8 mois), avec la
  * possibilité de créer une visite pour le médecin sélectionné.
  */
-/**
- * @param menu le menu principal, utilisé pour ouvrir la création de visite
- */
 public class JIFMedecinARevoir extends JInternalFrame {
 
 	private static final long serialVersionUID = 1L;
@@ -29,6 +26,11 @@ public class JIFMedecinARevoir extends JInternalFrame {
 	private JTable table;
 	private JButton jbCreer;
 
+	/**
+	 * Construit la fenêtre : charge les médecins à revoir.
+	 *
+	 * @param menu le menu principal, utilisé pour ouvrir la création de visite
+	 */
 	public JIFMedecinARevoir(MenuPrincipal menu) {
 		super("Médecins à revoir", true, true, true, true);
 		fenetreContainer = menu;

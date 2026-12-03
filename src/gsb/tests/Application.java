@@ -7,7 +7,7 @@ import gsb.vue.MenuPrincipal;
 
 /**
  * Point d'entrée de l'application GSB : affiche la fenêtre de connexion, puis
- * le menu principal si l'authentification réussit.
+ * le menu principal si l'authentification est réussit.
  */
 public class Application {
 
